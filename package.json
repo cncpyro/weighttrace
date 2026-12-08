@@ -1,0 +1,14 @@
+{
+  "name": "weighttrace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence for Bittensor validator weight incidents.",
+  "scripts": {
+    "start": "node --use-system-ca src/server.mjs",
+    "inspect": "node --use-system-ca src/cli.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22.15.0" },
+  "dependencies": { "@polkadot/api": "17.0.2" }
+}

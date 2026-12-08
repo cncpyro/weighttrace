@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "anchor": {
+    "network": "finney",
+    "genesis": "0x2f0555cc76fc2840a25a6ea3b9637146806f1f44b090c175ffde2a7e5ab36c03",
+    "height": 9675086,
+    "hash": "0x6303d1e4f4cfe53797d3d26e9e60b1ff2b45f1fadf5a86b198c06e8024263879",
+    "time": "2026-12-08T04:47:24.000Z"
+  },
+  "capturedAt": "2026-12-08T04:47:56.163Z",
+  "source": "bittensor-finney.api.onfinality.io",
+  "subnet": {
+    "id": 19,
+    "name": "blockmachine",
+    "registeredAt": 1956072,
+    "tempo": 7200,
+    "factor": 1000,
+    "cutoff": 7200,
+    "cooldown": 100,
+    "epoch": 24714,
+    "commitReveal": false,
+    "revealPeriod": 1,
+    "size": 256
+  },
+  "validators": [
+    {
+      "uid": 20,
+      "hotkey": "5ChmduXvvmqoS8P1LeRueUBvuE1mDf8g4S1JXJ1ouBNgLQhf",
+      "registeredAt": 8769459,
+      "permit": true,
+      "chainActive": true,
+      "lastUpdate": 9672928
+    },
+    {
+      "uid": 41,
+      "hotkey": "5CMUxZ9EQpRsxtuFE3f8vcUoXheZMWnHex4WQ2dJCzxwMHaM",
+      "registeredAt": 9199084,
+      "permit": true,
+      "chainActive": false,
+      "lastUpdate": 9199084
+    },
+    {
+      "uid": 61,
+      "hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+      "registeredAt": 6408011,
+      "permit": true,
+      "chainActive": true,
+      "lastUpdate": 9674746
+    },
+    {
+      "uid": 65,
+      "hotkey": "5DwE8KR29yqSeVBD4T2YUHeqJXSBJF4v8abBErsT8ggdfn9q",
+      "registeredAt": 8039142,
+      "permit": true,
+      "chainActive": false,
+      "lastUpdate": 8804825
+    },
+    {
+      "uid": 67,
+      "hotkey": "5Dz3MTka6fqZoVBn4WAMC5rJsxAe5w13vUbeRzN4TtxKyVPR",
+      "registeredAt": 8024683,
+      "permit": true,
+      "chainActive": true,
+      "lastUpdate": 9675018
+    },
+    {
+      "uid": 103,
+      "hotkey": "5F74XGivtcYHShWybigRAuqFzdUqp4XxwK6G29rsfT6WNBDs",
+      "registeredAt": 4920350,
+      "permit": true,
+      "chainActive": true,
+      "lastUpdate": 9672971
+    },
+    {
+      "uid": 124,
+      "hotkey": "5HQLnZYKgqyV6L9QnVpaPkbjxGvPsxSBPAiTQG1D6pmWSL19",
+      "registeredAt": 8712596,
+      "permit": true,
+      "chainActive": true,
+      "lastUpdate": 9673652
+    },
+    {
+      "uid": 173,
+      "hotkey": "5FHchzDVm4D7bMNZhnvAo8eLBXu2wuFByRSiYLB2LSx1NpNt",
+      "registeredAt": 8691630,
+      "permit": true,
+      "chainActive": false,
+      "lastUpdate": 9656972
+    },
+    {
+      "uid": 201,
+      "hotkey": "5C5kA26X9wWPHVaVM6Pnrj7K48aH9TKUhZnsKp9qC4rujDqm",
+      "registeredAt": 9130464,
+      "permit": true,
+      "chainActive": false,
+      "lastUpdate": 9130464
+    },
+    {
+      "uid": 202,
+      "hotkey": "5GC9Tcq3GH7KS6ZTf9mTepoezMWQLa5DR5ofnDXPTKoHcGaP",
+      "registeredAt": 8524709,
+      "permit": true,
+      "chainActive": true,
+      "lastUpdate": 9672972
+    },
+    {
+      "uid": 216,
+      "hotkey": "5GmZ2e6vbfh9ZUAFXrcojA1xoNQZwc3FJbxFzEGNAPMoCfSm",
+      "registeredAt": 9289304,
+      "permit": true,
+      "chainActive": false,
+      "lastUpdate": 9289304
+    },
+    {
+      "uid": 221,
+      "hotkey": "5DCQd5vksHiBbShG5h8Y7NX3VebyHRGQGedX1Tmn8oFhDs19",
+      "registeredAt": 8132053,
+      "permit": true,
+      "chainActive": true,
+      "lastUpdate": 9672972
+    },
+    {
+      "uid": 224,
+      "hotkey": "5GU1y4xFtrpN5vptsw4VPjh3wJpigWwmpML6pU3YgNktrRF8",
+      "registeredAt": 8023095,
+      "permit": true,
+      "chainActive": false,
+      "lastUpdate": 2003850
+    },
+    {
+      "uid": 241,
+      "hotkey": "5HVsPRz6ituYFaY6WkdMNK9pWr6yJW2LYcJU6LqLBBt1PtNf",
+      "registeredAt": 5169922,
+      "permit": true,
+      "chainActive": true,
+      "lastUpdate": 9672974
+    }
+  ]
+}

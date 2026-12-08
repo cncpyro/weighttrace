@@ -1,0 +1,93 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read-only validator weight diagnostics for Bittensor.">
+  <title>WeightTrace — Bittensor validator diagnostics</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>WeightTrace</a>
+    <span class="network"><span></span>Bittensor · Finney</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="kicker">Validator diagnostics</p>
+      <h1 id="page-title">Trace a quiet validator.</h1>
+      <p>Check whether a validator still holds its permit and how long it has gone without a recorded update. Every report points to the finalized block it came from.</p>
+    </section>
+
+    <form id="lookup" class="lookup">
+      <label>Subnet ID<input id="netuid" name="netuid" type="number" min="1" max="65535" value="19" required></label>
+      <label>Validator UID <span>optional</span><input id="uid" name="uid" type="number" min="0" max="65535" placeholder="Any permitted UID"></label>
+      <label>Block <span>optional</span><input id="height" name="height" type="number" min="1" placeholder="Latest finalized"></label>
+      <button id="inspect" type="submit">Read from Bittensor</button>
+      <button class="secondary" id="example" type="button">Load example</button>
+    </form>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+    <section id="report" hidden aria-labelledby="subnet-title">
+      <div class="report-header">
+        <div>
+          <div id="mode" class="mode"></div>
+          <h2 id="subnet-title"></h2>
+          <div id="anchor" class="anchor"></div>
+        </div>
+        <div class="actions">
+          <button id="baseline" class="secondary" type="button">Pin as baseline</button>
+          <button id="download" class="secondary" type="button">Download evidence</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div><span>Permits in view</span><strong id="permit-count"></strong></div>
+        <div><span>Past cutoff</span><strong id="overdue-count"></strong></div>
+        <div><span>Activity cutoff</span><strong id="cutoff"></strong></div>
+        <div><span>Update mode</span><strong id="update-mode"></strong></div>
+      </div>
+
+      <div class="report-grid">
+        <section class="panel" aria-labelledby="validators-title">
+          <div class="panel-heading">
+            <h3 id="validators-title">Validators</h3>
+            <p>Select a UID for its evidence.</p>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">UID</th><th scope="col">Condition</th><th scope="col">Update age</th></tr></thead>
+              <tbody id="validators"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="details" class="panel detail" aria-labelledby="detail-title">
+          <div class="panel-heading">
+            <h3 id="detail-title">Validator evidence</h3>
+            <p id="detail-subtitle"></p>
+          </div>
+          <div class="detail-body">
+            <div id="condition"></div>
+            <p id="detail-message"></p>
+            <div id="age-gauge">
+              <div class="meter-label"><span>Blocks since update</span><strong id="age-value"></strong></div>
+              <meter id="age-meter" min="0" value="0" max="1" aria-label="Share of cutoff elapsed"></meter>
+            </div>
+            <dl id="evidence-fields"></dl>
+            <div id="comparison" hidden>
+              <h4>Changes since the baseline</h4>
+              <ul id="changes"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="method" id="read-note"></p>
+    </section>
+    <footer><a href="https://www.bittensor.com/docs/hyperparameters/activity-cutoff-factor" target="_blank" rel="noreferrer">Bittensor cutoff reference</a></footer>
+  </main>
+</body>
+</html>
