@@ -3,6 +3,8 @@
 
 WeightTrace helps Bittensor operators investigate quiet validators. It correlates the current UID registration, validator permit, recorded update and subnet cutoff at one finalized mainnet block. Pin a block to detect changes on a later read and download the evidence for an incident report.
 
+The 65-second walkthrough shows the overdue validator, the live block comparison and the JSON evidence. [Watch the prototype walkthrough](https://drive.google.com/file/d/1LgbtuaIEPPZzkAdACiMg1vXO6KDgNZp4/view)
+
 ## Run it
 
 Use Node.js 22.15 or newer. From the project directory, run these commands.
