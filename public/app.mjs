@@ -1,5 +1,5 @@
 
-import { assessment, changes, FINNEY_GENESIS } from './diagnostics.mjs';
+import { assessment, changes, FINNEY_GENESIS, permitHistory } from './diagnostics.mjs';
 
 const get = id => document.getElementById(id);
 const number = new Intl.NumberFormat('en-US');
@@ -214,16 +214,61 @@ get('baseline').addEventListener('click', () => {
   notice(baseline ? 'Baseline pinned at block #' + number.format(baseline.anchor.height) + '.' : '');
   renderDetails();
 });
-get('download').addEventListener('click', () => {
-  const validator = snapshot.validators.find(row => row.uid === currentUid);
-  const report = { snapshot, baseline, diagnosis: validator ? { uid: currentUid, ...assessment(snapshot, validator) } : null };
+function downloadJson(report, filename) {
   const blob = new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' });
   const handle = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = handle;
-  link.download = 'weighttrace-subnet-' + snapshot.subnet.id + '-block-' + snapshot.anchor.height + '.json';
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(handle), 5000);
+}
+get('download').addEventListener('click', () => {
+  const validator = snapshot.validators.find(row => row.uid === currentUid);
+  const report = { snapshot, baseline, diagnosis: validator ? { uid: currentUid, ...assessment(snapshot, validator) } : null };
+  downloadJson(report, 'weighttrace-subnet-' + snapshot.subnet.id + '-block-' + snapshot.anchor.height + '.json');
+});
+
+// The recorded comparison never replaces a live read or an operator's pinned baseline.
+let readingCase = false;
+get('permit-replay').addEventListener('toggle', async event => {
+  if (!event.target.open || !get('case-body').hidden || readingCase) return;
+  readingCase = true;
+  const note = get('case-note');
+  note.textContent = 'Loading two finalized records…';
+  try {
+    const [earlier, later] = await Promise.all(['demo.json', 'permit-case.json'].map(async file => {
+      const response = await fetch('./' + file, { signal: AbortSignal.timeout(8000) });
+      if (!response.ok) throw new Error('Recorded data unavailable.');
+      return response.json();
+    }));
+    const comparison = permitHistory(earlier, later, 173);
+    const cards = [earlier, later].map((record, i) => {
+      const row = record.validators.find(v => v.uid === comparison.uid);
+      const result = i ? comparison.after : comparison.before;
+      const card = document.createElement('div');
+      const when = document.createElement('strong');
+      when.textContent = record.anchor.time.slice(0, 10) + ' UTC · ';
+      when.append(blockLink(record.anchor.height));
+      const detail = document.createElement('p');
+      detail.textContent = (row.permit ? 'Permit held' : 'Permit absent') + ' · ' +
+        number.format(result.age) + ' blocks since update';
+      card.append(when, badge(result.status), detail);
+      return card;
+    });
+    get('case-rows').replaceChildren(...cards);
+    note.textContent = 'Finney · Subnet 19 · Same hotkey and registration · 7,200-block cutoff';
+    get('case-download').onclick = () => downloadJson({
+      source: 'Recorded Finney snapshots. UID 173 only.',
+      observations: [earlier, later].map(s => ({...s, validators: s.validators.filter(v => v.uid === comparison.uid)})),
+      comparison,
+    }, 'weighttrace-uid-173.json');
+    get('case-body').hidden = false;
+  } catch {
+    note.textContent = 'Could not verify both saved records. Close and reopen this case to retry.';
+  } finally {
+    readingCase = false;
+  }
 });
 
 loadExample();

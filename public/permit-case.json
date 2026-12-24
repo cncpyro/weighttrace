@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "source": "bittensor-finney.api.onfinality.io",
+  "capturedAt": "2026-12-24T22:53:20.690Z",
+  "scope": "Single public UID from a recorded finalized read. Other rows omitted.",
+  "anchor": {
+    "genesis": "0x2f0555cc76fc2840a25a6ea3b9637146806f1f44b090c175ffde2a7e5ab36c03",
+    "height": 9795693,
+    "hash": "0xd1b8c0969f5768edf32411914d88325261a80218d790648ccb629d608a21e3ce",
+    "time": "2026-12-24T22:52:48.000Z"
+  },
+  "subnet": {
+    "id": 19,
+    "registeredAt": 1956072,
+    "tempo": 7200,
+    "factor": 1000,
+    "cutoff": 7200,
+    "commitReveal": false
+  },
+  "validators": [
+    {
+      "uid": 173,
+      "hotkey": "5FHchzDVm4D7bMNZhnvAo8eLBXu2wuFByRSiYLB2LSx1NpNt",
+      "registeredAt": 8691630,
+      "permit": false,
+      "chainActive": false,
+      "lastUpdate": 9656972
+    }
+  ]
+}

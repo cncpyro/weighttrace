@@ -22,6 +22,19 @@
       <p>Check whether a validator still holds its permit and how long it has gone without a recorded update. Every report points to the finalized block it came from.</p>
     </section>
 
+    <details class="case-study" id="permit-replay">
+      <summary><span class="kicker">Recorded case</span> Replay UID 173’s permit loss</summary>
+      <p id="case-note" role="status">Loading two finalized records…</p>
+      <div id="case-body" hidden>
+        <div class="case-pair" id="case-rows"></div>
+        <p>Both readings exceed the cutoff. At the second block, the same registration had lost its permit. Check eligibility before troubleshooting the update process.</p>
+        <div class="case-actions">
+          <p>These snapshots cannot tell us when or why the permit changed.</p>
+          <button class="secondary" id="case-download" type="button">Download both records</button>
+        </div>
+      </div>
+    </details>
+
     <form id="lookup" class="lookup">
       <label>Subnet ID<input id="netuid" name="netuid" type="number" min="1" max="65535" value="19" required></label>
       <label>Validator UID <span>optional</span><input id="uid" name="uid" type="number" min="0" max="65535" placeholder="Any permitted UID"></label>

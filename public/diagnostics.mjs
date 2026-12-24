@@ -66,3 +66,21 @@ export function changes(before, current, uid) {
   }
   return differences.length ? differences : ['Same registration, permit, recorded update and cutoff.'];
 }
+
+// These recorded observations tell one specific story. Do not display it if
+// either row is missing, belongs to a new registration or no longer fits.
+export function permitHistory(earlier, later, uid) {
+  const differences = changes(earlier, later, uid);
+  const row = earlier.validators.find(v => v.uid === uid);
+  const next = later.validators.find(v => v.uid === uid);
+  if (earlier.anchor.genesis !== FINNEY_GENESIS || !differences.includes('Validator permit lost.')
+    || row?.permit !== true || next?.permit !== false || row.lastUpdate !== next.lastUpdate) {
+    throw new Error('The two records do not establish a permit loss for the same registration.');
+  }
+  const before = assessment(earlier, row);
+  const after = assessment(later, next);
+  if (before.status !== 'cutoff-exceeded' || after.age === null || after.age <= later.subnet.cutoff) {
+    throw new Error('The recorded updates do not exceed both cutoffs.');
+  }
+  return { uid, before, after, differences };
+}

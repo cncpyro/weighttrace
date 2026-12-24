@@ -10,6 +10,7 @@ const files = new Map([
   ['/app.mjs', ['app.mjs', 'text/javascript; charset=utf-8']],
   ['/diagnostics.mjs', ['diagnostics.mjs', 'text/javascript; charset=utf-8']],
   ['/demo.json', ['demo.json', 'application/json; charset=utf-8']],
+  ['/permit-case.json', ['permit-case.json', 'application/json; charset=utf-8']],
 ]);
 const reader = makeReader();
 const cache = new Map();

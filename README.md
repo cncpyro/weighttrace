@@ -5,6 +5,21 @@ WeightTrace helps Bittensor operators investigate quiet validators. It correlate
 
 The 65-second walkthrough shows the overdue validator, the live block comparison and the JSON evidence. [Watch the prototype walkthrough](https://drive.google.com/file/d/1LgbtuaIEPPZzkAdACiMg1vXO6KDgNZp4/view)
 
+## What changed for UID 173?
+
+An operator checking only the age of the last update would see the same warning twice. Checking the permit changes what to investigate. These two finalized Finney records cover the same hotkey and the same registration on subnet 19.
+
+| UTC date | Block | Blocks since update | Permit | First thing to check |
+| --- | --- | ---: | --- | --- |
+| Dec 8, 2026 | [9,675,086](https://taostats.io/block/9675086) | 18,114 | Held | Why updates are overdue |
+| Dec 24, 2026 | [9,795,693](https://taostats.io/block/9795693) | 138,721 | Absent | Eligibility to submit weights |
+
+The cutoff was 7,200 blocks and the last update was at 9,656,972 in both records. These observations leave the timing and cause of the permit change open. Looking only at current permit holders would drop UID 173 from the later list altogether.
+
+**Replay offline** with `node --test test/permit-history.test.mjs` on Node.js 22.15 or newer, even before installing dependencies. In the dashboard, expand **Replay UID 173’s permit loss** and select **Download both records**. Comparing the saved case leaves your pinned baseline intact. To check the later block independently after setup, run `npm run inspect -- 19 --uid 173 --height 9795693`. Older states may require an archive provider.
+
+![WeightTrace compares the two recorded blocks and offers both records as a single download](docs/permit-history.png)
+
 ## Run it
 
 Use Node.js 22.15 or newer. From the project directory, run these commands.
