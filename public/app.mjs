@@ -1,5 +1,5 @@
 
-import { assessment, changes, FINNEY_GENESIS, permitHistory } from './diagnostics.mjs';
+import { assessment, changes, comparisonQuery, FINNEY_GENESIS, permitHistory } from './diagnostics.mjs';
 
 const get = id => document.getElementById(id);
 const number = new Intl.NumberFormat('en-US');
@@ -177,6 +177,9 @@ async function load(url, mode, requestedUid) {
     if (!response.ok) throw new Error(result.error || 'The snapshot could not be loaded.');
     if (result.schema !== 1 || result.anchor?.genesis !== FINNEY_GENESIS
       || !Array.isArray(result.validators)) throw new Error('The response did not contain a WeightTrace snapshot.');
+    if (requestedUid != null && requestedUid !== '' && !result.validators.some(v => v.uid === Number(requestedUid))) {
+      throw new Error('The response omitted the requested UID ' + requestedUid + '.');
+    }
     snapshot = result;
     evidenceMode = mode;
     render(requestedUid);
@@ -201,11 +204,7 @@ function loadExample() {
 get('example').addEventListener('click', loadExample);
 get('lookup').addEventListener('submit', event => {
   event.preventDefault();
-  const params = new URLSearchParams(new FormData(event.currentTarget));
-  const followingBaseline = baseline?.subnet.id === Number(params.get('netuid')) && !params.get('height');
-  if (followingBaseline && currentUid !== undefined && !params.get('uid')) {
-    params.set('uid', String(currentUid));
-  }
+  const params = comparisonQuery(new FormData(event.currentTarget), baseline, currentUid);
   load('api/snapshot?' + params, 'Finalized mainnet read', params.get('uid'));
 });
 get('baseline').addEventListener('click', () => {

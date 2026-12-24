@@ -84,3 +84,14 @@ export function permitHistory(earlier, later, uid) {
   }
   return { uid, before, after, differences };
 }
+
+// The default reader returns only current permit holders. A comparison must also
+// request the selected UID, whether the second block is historical or latest.
+export function comparisonQuery(fields, baseline, selectedUid) {
+  const params = new URLSearchParams(fields);
+  if (!params.get('uid') && baseline?.subnet.id === Number(params.get('netuid'))
+    && Number.isInteger(selectedUid)) {
+    params.set('uid', String(selectedUid));
+  }
+  return params;
+}

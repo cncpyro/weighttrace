@@ -16,6 +16,8 @@ An operator checking only the age of the last update would see the same warning 
 
 The cutoff was 7,200 blocks and the last update was at 9,656,972 in both records. These observations leave the timing and cause of the permit change open. Looking only at current permit holders would drop UID 173 from the later list altogether.
 
+**Would a permit count have caught this?** Both [the first snapshot](public/demo.json) and [the second](public/permit-case.json) show 14 permits. The same 14 original registrations were still identifiable. UID 87 joined the permit list as 173 left. Of the two originally overdue validators, UID 65 remained overdue with a permit while UID 173 no longer held one. This is one recorded incident on one subnet.
+
 **Replay offline** with `node --test test/permit-history.test.mjs` on Node.js 22.15 or newer, even before installing dependencies. In the dashboard, expand **Replay UID 173’s permit loss** and select **Download both records**. Comparing the saved case leaves your pinned baseline intact. To check the later block independently after setup, run `npm run inspect -- 19 --uid 173 --height 9795693`. Older states may require an archive provider.
 
 ![WeightTrace compares the two recorded blocks and offers both records as a single download](docs/permit-history.png)
@@ -33,7 +35,7 @@ npm start
 Open [the local dashboard](http://127.0.0.1:4187). In PowerShell, use npm.cmd if locally installed script policy blocks npm.ps1.
 
 1. Load the saved mainnet example. Select a validator past cutoff, then one that is within cutoff. Each detail links back to the recorded chain blocks.
-2. Click **Pin as baseline**, leave Block empty, and use **Read from Bittensor** on subnet 19. For a known UID, enter its number to include it even if it lacks a permit.
+2. Select UID 173, click **Pin as baseline**, and enter `9795693` in Block for the recorded comparison. Leave Block empty for the latest finalized read. Choose **Read from Bittensor** on subnet 19. Both lookups include the selected UID while the baseline is pinned, even if it lost its permit. An explicit UID overrides the selection.
 3. Read the comparison, then use **Download evidence** to save the finalized facts as JSON. The saved example and live reads are labeled in the interface.
 
 The CLI outputs the same snapshot. Pass a subnet ID and, optionally, a UID or finalized block. These commands work in PowerShell, Bash and Command Prompt.
